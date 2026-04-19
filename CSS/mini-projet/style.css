@@ -1,0 +1,143 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    grid-template-rows: auto 1fr;
+    grid-template-areas: 
+    "sidebar header"
+    "sidebar main"
+    ;
+    gap:3px;
+    height: 100vh;
+}
+
+.header {
+    grid-area: header;
+    background-color: #000;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    position: sticky;
+    top: 0;
+}
+
+.btn-options .btn {
+    padding: 10px;
+    outline: none;
+    border: none;
+    z-index: 10;
+}
+
+.btn-options {
+    position: relative;
+    cursor: pointer;
+}
+
+.menu {
+    min-width: 150px;
+    background-color: white;
+    padding: 10px;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    border: 1px solid #ccc;
+    display: none;
+}
+.menu a {
+    color: black;
+    text-decoration: none;
+    display: block;
+    margin-top: 20px;
+    font-size: small;
+}
+
+.menu a:hover {
+    color:lightblue
+}
+
+.btn-options:hover .menu {
+    display: block;
+}
+
+.sidebar {
+    grid-area: sidebar;
+    background-color: #373737;
+    padding: 10px;
+    color: white;
+    position:sticky;
+    top: 0;
+    left: 0;
+    height: 100vh;
+}
+
+.sidebar ul {
+    padding: 0;
+    overflow-y: auto;
+}
+.sidebar li {
+    margin-top: 20px;
+}
+.sidebar a {
+    color: white;
+    text-decoration: none;
+}
+
+.main {
+    grid-area: main;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4 , 1fr);
+    gap: 10px;
+}
+
+.card {
+    background-color: lightblue;
+    padding: 15px;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.table {
+    margin-top: 20px;
+}
+
+.table table {
+    width:100% ;
+    border-collapse: collapse;
+}
+
+table td {
+    padding: 10px; 
+    border: 1px solid #ccc;
+}
+
+@media screen and (max-width: 762px) {
+    .container {
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-template-areas: 
+        "header"
+        "main"
+        ;
+    }
+
+    .sidebar {
+        display: none;
+    }
+
+    .cards {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+}
