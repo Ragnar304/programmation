@@ -1,0 +1,65 @@
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    padding: 20px;
+    height: 100vh;
+    font-family: arial;
+}
+.container .name {
+    padding: 10px;
+    font-size: small;
+
+}
+
+.container .nameSearch {
+    padding: 10px;
+    font-size: small;
+    width: 85%; 
+}
+
+.container .add {
+    padding: 10px;
+    background: blue;
+    color: white;
+    outline: none;
+    border: none;
+}
+
+.users {
+    padding: 15px;
+    overflow-y: auto;
+}
+
+.card {
+    background: rgba(0, 132, 255, 0.861);
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+.card .supprimer {
+    color: white;
+    outline: none;
+    border: none;
+    background-color: red; 
+    float:right; 
+    font-size: small;
+    padding: 5px;
+}
+.card .active {
+    padding: 5px;
+    background: #000;
+    outline: none;
+    border: none;
+    float: right;
+    font-size: small;
+    color: white;
+    margin-left: 10px;
+}

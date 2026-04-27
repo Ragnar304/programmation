@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../CSS/mini-projet/crud.css">
+    <title>Gestion des utilisateurs</title>
+</head>
+<body>
+    <div class="container">
+        <h1>Gestion des utilisateurs</h1>
+        <div id="total" class="total"></div>
+        <label for="Nom d'utilisateurs">Nom d'utilisateurs:</label>
+        <input type="text" name="name" id="name" class="name" placeholder="Nom d'utilisateurs ..." />
+        <button id="add" class="add">Ajouter</button>
+        <hr>
+        <section class="search">
+            <input type="text" 
+                name="" id="nameSearch" 
+                class="nameSearch" 
+                placeholder="Nom d'utilisateurs"
+            />
+            <label for="">
+                <input type="checkbox"
+                     name="actif" id="checkbox" 
+                     class="checkbox" />
+                actifs seulement
+            </label>
+        </section>
+
+        <div id="users" class="users">
+
+        </div>
+    </div>
+    <script src="../../JS/mini-projet/crud.js" defer></script>
+</body>
+</html>

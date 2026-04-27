@@ -110,6 +110,9 @@ body {
 .main input {
     padding: 10px;
 }
+.main input.search {
+    width: 100%;
+}
 .main .add {
     padding: 10px;
     outline: none;
@@ -128,4 +131,18 @@ body {
     padding: 15px;
     font-size: small;
     cursor: pointer;
+}
+
+.main .card .btnSupprimer {
+    padding: 8px; 
+    outline: none;
+    border: none;
+    color: white;
+    background: rgba(255, 0, 0, 0.757);
+    font-size: 12px;
+    margin-left: 20px;
+    cursor: pointer;
+}
+.main .card .btnSupprimer:hover {
+    background: red;
 }
