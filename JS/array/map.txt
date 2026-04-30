@@ -1,0 +1,239 @@
+Subjects:
+Exercice 1 — Supprimer doublons (Set)
+const arr = [1, 2, 2, 3, 4, 4, 5];
+
+👉 Résultat attendu :
+
+[1, 2, 3, 4, 5]
+
+👉 ⚠️ Utilise Set
+
+Exercice 2 — Vérifier doublons (Set)
+const arr = [1, 2, 3, 4, 2];
+
+👉 Résultat :
+
+true
+
+
+Exercice 3 — Intersection de tableaux (Set)
+const a = [1, 2, 3, 4];
+const b = [3, 4, 5, 6];
+
+👉 Résultat :
+
+[3, 4]
+Exercice 4 — Différence (Set)
+const a = [1, 2, 3];
+const b = [2, 3, 4];
+
+👉 Résultat :
+
+[1]
+
+Exercice 5 — Compter fréquence (Map)
+const arr = ["a", "b", "a", "c", "b", "a"];
+
+👉 Résultat (Map) :
+
+Map {
+  "a" => 3,
+  "b" => 2,
+  "c" => 1
+}
+ Exercice 6 — Trouver le plus fréquent (Map)
+
+👉 à partir de l’exercice 5
+
+👉 Résultat :
+
+"a"
+🔥 Exercice 7 — Index rapide (Map)
+const users = [
+  { id: 1, name: "Jean" },
+  { id: 2, name: "Paul" }
+];
+
+👉 Objectif :
+Créer une Map pour faire :
+
+getUser(1) → { id:1, name:"Jean" }
+Exercice 8 — Grouper par clé (Map)
+const users = [
+  { name: "Jean", role: "admin" },
+  { name: "Paul", role: "user" },
+  { name: "Marie", role: "admin" }
+];
+
+👉 Résultat :
+
+Map {
+  "admin" => ["Jean", "Marie"],
+  "user" => ["Paul"]
+}
+Exercice 9 — Fusion via Map (IMPORTANT)
+const users = [
+  { id: 1, name: "Jean" },
+  { id: 2, name: "Paul" }
+];
+
+const scores = [
+  { id: 1, score: 10 },
+  { id: 2, score: 20 }
+];
+
+👉 Résultat :
+
+[
+  { id: 1, name: "Jean", score: 10 },
+  { id: 2, name: "Paul", score: 20 }
+]
+
+
+Exercice 10 — Supprimer doublons objets (Set + Map)
+const users = [
+  { id: 1, name: "Jean" },
+  { id: 1, name: "Jean" },
+  { id: 2, name: "Paul" }
+];
+
+👉 Résultat :
+
+[
+  { id: 1, name: "Jean" },
+  { id: 2, name: "Paul" }
+]
+
+//Answers:
+Exercice 1: 
+const arr = [1, 2, 2, 3, 4, 4, 5];
+
+const result =  [...new Set(arr)]
+
+console.log(result)
+
+Exercice 2: 
+const arr = [1, 2, 3, 4, 2];
+
+const result = arr.length !== new Set(arr).size;
+
+console.log(result)
+
+Exercice 3: 
+const a = [1, 2, 3, 4];
+const b = [3, 4, 5, 6];
+
+const setB = new Set(b);
+const result = a.filter(x => setB.has(x));
+console.log(result)
+
+
+Exerice 4:
+const a = [1, 2, 3];
+const b = [2, 3, 4];
+
+const setA = new Set(a)
+const setB = new Set(b)
+const resultA = b.filter((x) => !setA.has(x));
+const resultB = a.filter((x) => !setB.has(x));
+
+console.log(resultA)
+console.log(resultB)
+
+Exercice 5:
+const arr = ["a", "b", "a", "c", "b", "a"];
+
+const result = new Map();
+arr.forEach((x) => {
+    result.set(x , (result.get(x) || 0) + 1)
+})
+
+console.log(result)
+
+Exercice 6: 
+const arr = ["a", "b", "a", "c", "b", "a"];
+
+const map = new Map();
+
+arr.forEach((x) => {
+  map.set(x , (map.get(x) || 0) + 1);
+});
+let max = 0;
+let maxkey = "";
+map.forEach((value , key) => {
+  if (value > max) {
+    max = value;
+    maxkey = key;
+  } 
+});
+
+console.log(maxkey);
+
+Exercice 7: 
+const users = [
+  { id: 1, name: "Jean" },
+  { id: 2, name: "Paul" }
+];
+
+
+const map = new Map();
+
+users.forEach((x) => {
+    map.set(x.id , {id: x.id , name: x.name})
+})
+
+console.log(map.get(1))
+
+Exercice 8:
+const users = [
+  { name: "Jean", role: "admin" },
+  { name: "Paul", role: "user" },
+  { name: "Marie", role: "admin" }
+];
+
+const map = new Map();
+
+users.forEach((user) => {
+  if (!map.has(user.role)) map.set(user.role , []);
+  map.set(user.role , [...map.get(user.role) , user.name])
+});
+console.log(map)
+Exercice 9:
+const users = [
+  { id: 1, name: "Jean" },
+  { id: 2, name: "Paul" }
+];
+
+const scores = [
+  { id: 1, score: 10 },
+  { id: 2, score: 20 }
+];
+
+const map = new Map();
+scores.forEach((score) => {
+  map.set(score.id , score.score)
+})
+
+const result = users.map((user) => ({
+  ...user ,
+  score: map.get(user.id)
+}));
+console.log(result)
+
+Exercice 10: 
+const users = [
+  { id: 1, name: "Jean" },
+  { id: 1, name: "Jean" },
+  { id: 2, name: "Paul" }
+];
+const map = new Map();
+
+users.forEach(user => {
+  map.set(user.id, user); 
+});
+
+const result = [...map.values()];
+
+console.log(result);
+
+
