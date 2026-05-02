@@ -1,0 +1,144 @@
+Exercice 1
+
+Créer une classe abstraite Vehicule :
+
+méthode demarrer() abstraite
+
+Créer :
+
+Voiture
+Moto
+Exercice 2
+
+Créer une “interface” Paiement :
+
+méthode payer()
+
+Implémenter :
+
+Carte
+Paypal
+Exercice 3
+
+Créer une classe avec :
+
+propriété privée #password
+setter avec validation (min 6 caractères)
+Exercice 4
+
+Créer :
+
+classe Animal
+classe Lion
+
+Utiliser :
+
+propriété _energie (protected simulé)
+
+Answers:
+Exercice 1:
+class Vehicule {
+    constructor(nature) {
+        if(this.constructor === Vehicule) {
+            throw new Error("Classe abstraite, interdiction d'instance");
+        }
+        this.nature = nature;
+    }
+    demarrer() {
+        throw new Error("Methode abstrait");
+    }
+}
+
+class Voiture extends Vehicule {
+    constructor(nature , marque ) {
+        super(nature);
+        this.marque = marque;
+    }
+    demarrer() {
+        console.log(`Voiture ${this.nature} du marque ${this.marque} demarre`);
+    }
+}
+
+class Moto extends Vehicule {
+    constructor(nature , marque ) {
+        super(nature);
+        this.marque = marque;
+    }
+    demarrer() {
+        console.log(`Moto ${this.nature} du marque ${this.marque} demarre` );
+    }
+}
+
+const vehicules = [
+    new Voiture('Sport' , 'BMW'),
+    new Moto('Competition' , 'HONDA')
+]
+
+vehicules.forEach((v) => {
+    v.demarrer()
+})
+
+Exercice 2:
+//Desole pour l'exercice 2 si j'utilise le TypeScript
+
+interface Paiement {
+    payer(montant: number): void ;
+}
+
+class Carte implements Paiement {
+    payer(montant: number): void {
+        console.log('Paiement par carte');
+    }
+}
+
+class Paypal implements Paiement {
+    payer(montant: number): void {
+        console.log('Paiement par paypal')
+    }
+}
+
+const paiements = [new Carte(), new Paypal()]
+paiements.forEach((p) => {
+    c.payer(100);
+})
+
+Exercice 3: 
+class User {
+    #password;
+
+    set motdepasse(password) {
+        if ( typeof password !== string || password.length < 6) {
+            console.log("Le mot de passe doit avoir au moins 6 caracteres")
+        }
+        this.#password = password;
+    } 
+}
+
+
+Exercice 4:
+
+class Animal {
+    constructor(nature , _energie) {
+        this.nature = nature;
+        this._energie = _energie;
+    }
+
+    manger(){
+        if (this.nature === 'carnivore') {
+            console.log('Mange de la viande')
+        } else if (this.nature === 'herbivore') {
+            console.log('Mange des herbes')
+        } else {
+            console.log('Mange presque tout')
+        }
+    }
+}
+
+class Lion extends Animal {
+    constructor(nature , _energie) {
+        super(nature , _energie)
+    }
+}
+
+const lion = new Lion('carnivore' , 150)
+lion.manger()

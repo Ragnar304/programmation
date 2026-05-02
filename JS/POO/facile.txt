@@ -1,0 +1,239 @@
+
+
+Exercice 1 (Facile)
+
+Créer une classe Voiture avec :
+
+marque
+vitesse
+
+Méthodes :
+
+accelerer() (+10)
+freiner() (-5)
+afficher vitesse
+🧠 Exercice 2 (Encapsulation)
+
+Créer une classe Compte avec :
+
+#solde privé
+
+Méthodes :
+
+deposer()
+retirer()
+get solde
+
+👉 Empêche un retrait si solde insuffisant.
+
+🧠 Exercice 3 (Héritage)
+
+Créer :
+
+classe Employe
+classe Manager qui hérite
+
+Ajouter :
+
+salaire
+méthode afficherInfos()
+🧠 Exercice 4 (Polymorphisme)
+
+Créer :
+
+classe Forme
+classes Cercle et Rectangle
+
+Méthode :
+
+calculerSurface()
+
+👉 Chaque forme a sa propre formule.
+
+🧠 Exercice 5 (Niveau ++)
+
+Créer un système de banque :
+
+Client
+Compte
+CompteEpargne (hérite)
+
+Ajouter :
+
+intérêts
+retrait sécurisé
+
+
+
+
+
+
+
+Exercice 1 :
+class Voiture {
+    constructor(marque , vitesse) {
+        this.marque = marque;
+        this.vitesse = vitesse;
+    }
+
+    accelerer() {
+        this.vitesse += 10;
+    }
+
+    freiner() {
+        this.vitesse -= 5
+    }
+
+    afficher() {
+        return this.vitesse;
+    }
+}
+
+const voiture = new Voiture("Ford" , 80);
+voiture.accelerer();
+console.log(voiture.afficher())
+
+
+ Exercice 2:
+ class Compte {
+    #solde 
+    constructor(solde) {
+        this.#solde = solde;
+    }
+
+    deposer(argent) {
+        this.#solde += argent;
+    }
+
+    retirer(argent) {
+        if (argent > this.#solde) {
+            console.log("Solde insuffisant")
+        } else {
+            this.#solde -= argent;
+            console.log("Retrait effectué")
+        }
+    }
+
+    get solde() {
+        return this.#solde;
+    }
+}
+const compte = new Compte(5000);
+compte.deposer(1000)
+compte.retirer(200)
+console.log(compte.solde)
+
+Exercice 3 (Héritage):
+class Employe {
+    constructor(salaire) {
+        this.salaire = salaire
+    }
+    set addSalaire(x) {
+        this.salaire = x;
+    }
+
+    get getSalaire() {
+        return this.salaire;
+    }
+    afficherInfos() {
+        console.log("Informations")
+    }
+}
+
+class Manager extends Employe {
+    constructor(salaire) {
+        super(salaire);
+    }
+}
+
+const manager = new Manager(5000) 
+
+manager.afficherInfos()
+manager.addSalaire = 10000
+console.log(manager.getSalaire)
+
+
+Exercice 4 (Polymorphisme):
+class Forme {
+    constructor(nature) {
+        this.nature = nature;
+    }
+}
+
+class Cercle extends Forme {
+    constructor(nature , r) {
+        super(nature)
+        this.rayon = r;
+    }
+    calculerSurface() {
+        const surface = 2 * Math.PI * Math.pow(this.rayon , 2);
+        return surface;
+    }
+}
+
+class Rectangle extends Forme {
+
+    constructor(nature, long , larg) {
+        super(nature);
+        this.longueur = long;
+        this.largeur = larg;
+    }
+    calculerSurface() {
+        return this.longueur * this.largeur;
+    }
+}
+
+const formes = [
+    new Cercle('Cercle', 4),
+    new Rectangle('Rectangle', 5 , 3)
+]
+
+formes.forEach((f) => {
+    console.log(f.nature)
+    console.log(f.calculerSurface().toFixed(2));
+})
+
+ Exercice 5 :
+
+class Client {
+    constructor(name) {
+        this.name = name;
+    }
+}
+
+class Compte {
+    #solde
+    constructor(client, solde) {
+        this.client = client;
+        this.#solde = solde;
+    }
+
+    deposer(argent) {
+        this.#solde += argent;
+    }
+    retirer(argent) {
+        if (argent > this.#solde) {
+            console.log("Solde insuffisant")
+        } else {
+            this.solde -= argent;
+            console.log("Retrait effectué")
+        }
+    }
+    
+    get solde() {
+        return this.#solde;
+    }
+}
+
+class CompteEpargne extends Compte {
+    ajouterInterer() {
+        const interet = this.solde * 0.05;
+        this.deposer(interet);
+    }
+}
+
+const client = new Client("Artes");
+const compte = new Compte(client , 50000)
+const compteEpargne = new CompteEpargne(client , 50000) 
+compteEpargne.ajouterInterer()
+console.log(compteEpargne.solde)

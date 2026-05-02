@@ -1,0 +1,89 @@
+Exercice 1:
+
+    def inverse(str):
+        return str[::-1]
+
+    print(inverse("python"))
+
+Exercice 2:
+    voyelle = ["a" , "e" , "i" , "o" , "u"]
+
+    def countVoyelle(str): 
+        count = [ x for x in str if x in voyelle ]
+        return count
+    print(len(countVoyelle("hello")))
+
+Exercice 3:
+    lists = [1, 2, 2, 3, 1]
+    newlists = []
+
+    for x in lists:
+        newlists = []
+    for x in lists:
+            if x not in newlists:
+                newlists.append(x)
+
+    print(newlists)
+
+
+Exercice 4:
+    lists = [1,22, 2, 2, 8, 3, 1]
+    max_val = lists[0]
+    for x in lists:
+        if x > max_val:
+            max_val = x
+        print(max_val)
+
+Exercice 5:
+    str = "hello world python gsfdg"
+    def countWord (str):
+        return len(str.split(" "))
+    print(countWord(str))
+
+Exercice 6:
+    def merge(x, y):
+        return x + y
+    print(merge([1,2] , [4,5]))
+
+Exercice 7:
+
+    def palindrome(str1):
+        str = str1[::-1]
+        if str == str1:
+            return True
+        else:
+            return False
+
+    print(palindrome("radar"))
+
+Exercice 8:
+    
+    lists = [1,2,4,5,7,8]
+    count = 0
+    def index(element, data):
+        for i in range(len(data)):
+            if data[i] == element:
+                return i
+        return -1
+    print(index(7 , lists))
+
+Exercice 9:
+    lists = [1, [2, 3], 4 , [5, 6]]
+
+    result = []
+    for x in lists:
+        if isinstance(x, list):
+            result.extend(x)
+        else:
+            result.append(x)
+
+Exercice 10:
+    def unique_chars(s):
+        result = ""
+        for c in s:
+            if c not in result:
+                result += c
+        return result
+
+
+
