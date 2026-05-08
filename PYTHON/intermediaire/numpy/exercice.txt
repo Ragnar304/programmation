@@ -1,0 +1,104 @@
+Exercice 1:
+import numpy as np 
+
+tableau = np.array([5, 10, 15, 20, 25])
+print(tableau.dtype)
+print(tableau.size)
+print(tableau.shape)
+Exercice 2: 
+import numpy as np 
+
+tableau = np.arange(0 , 21 , 2)
+print(tableau)
+
+Exercice 3:
+Je sais pas comment faire,,a vous de m'expliquer et de me donner la correction
+
+Exercice 4:
+import numpy as np 
+a = np.array([10, 20, 30, 40, 50])
+
+print("Somme: ", a.sum())
+print("Mean: ", a.mean())
+print("Maximum: ", a.max())
+print("Minimum: ", a.min())
+
+Exercice 5:
+import numpy as np 
+a = np.array([1, 2, 3, 4])
+a = a*2
+print(a)
+a = a + 5
+print(a)
+a = a**2
+print(a)
+
+Exercice 6:
+import numpy as np 
+a = np.array([3, 8, 1, 10, 5, 12])
+
+print(a[a > 5])
+
+Exercice 7:
+import numpy as np 
+a = np.zeros((3,3))
+b = np.ones((2,4))
+
+print(a)
+print(b)
+
+Exercice 8:
+import numpy as np 
+a = np.linspace(0, 100, 5)
+print(a)
+
+Exercice 9:
+import numpy as np 
+a =np.random.randint(1, 50, size=10)
+print(a.mean())
+print(a.std())
+
+Exercice 10:
+import numpy as np 
+a = np.array([[1, 2, 3],[4, 5, 6]])
+print(a.T)
+
+Exercice 11: 
+import numpy as np 
+
+A = np.array([[1, 2],
+              [3, 4]])
+
+B = np.array([[5, 6],
+              [7, 8]])
+C = A @ B
+print(C)
+Exercice 12:
+import numpy as np
+
+a = np.arange(1 , 10).reshape(3,3)
+print("Somme totale:" , a.sum())
+print("Somme par ligne:", a.sum(axis=1))
+print("Somme par colonne:", a.sum(axis=0))
+
+Exercice 13:
+import numpy as np
+a = np.array([4, 7, 2, 9, 7, 1])
+indices = np.where(a == 7)
+print(indices)
+
+Exercice 14:
+import numpy as np
+
+a = np.array([1, 2, 2, 3, 4, 4, 5])
+print(np.unique(a))
+Exercice 15: 
+import numpy as np 
+
+a = np.random.randint(1 , 101 , size= (4 , 4))
+print(a)
+
+print(a.max())
+print(a.min())
+print(a.mean())
+print(a[a > 50])

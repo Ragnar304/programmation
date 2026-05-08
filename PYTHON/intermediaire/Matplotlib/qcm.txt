@@ -1,0 +1,16 @@
+1: B
+2: B
+3: C
+4: A
+5: B
+6: A
+7: B
+8: D (Expliquer la distribution que vous voulez dire, donne moi des exemples)
+9: B
+10: B
+11: B
+12: C
+13: B
+14: B
+15: B
+BONUS: B

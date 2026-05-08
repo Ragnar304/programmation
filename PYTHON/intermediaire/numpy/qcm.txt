@@ -1,0 +1,16 @@
+1: B
+2: B
+3: A
+4: A
+5: B
+6: pour ça je n'ai encore appris la methode utilisé
+7: B
+8: ça aussi je n'ai pas encore appris mais je pense que c'est C
+9: B
+10: B
+11: B
+12: ça aussi, je n'ai pas encore appris
+13: B
+14: ça aussi, pouvez vous me donner un peu d'explication sur le slicing et me donner des divers exemples
+15: A
+Bonus: C

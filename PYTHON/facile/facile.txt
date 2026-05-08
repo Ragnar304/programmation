@@ -1,3 +1,75 @@
+Exercice 1 — Inverser une chaîne
+
+👉 Écris une fonction qui inverse une string.
+
+Exemple :
+
+Input: "python"
+Output: "nohtyp"
+🔹 Exercice 2 — Compter les voyelles
+
+👉 Compte le nombre de voyelles dans une string (a, e, i, o, u).
+
+Exemple :
+
+Input: "hello"
+Output: 2
+🔹 Exercice 3 — Supprimer les doublons (liste)
+
+👉 Supprime les doublons d’une liste sans utiliser set.
+
+Exemple :
+
+Input: [1, 2, 2, 3, 1]
+Output: [1, 2, 3]
+🔹 Exercice 4 — Trouver le maximum
+
+👉 Trouve le plus grand nombre dans une liste sans utiliser max().
+
+🔹 Exercice 5 — Compter les mots
+
+👉 Compte combien de mots il y a dans une phrase.
+
+Exemple :
+
+Input: "hello world python"
+Output: 3
+🔹 Exercice 6 — Fusionner deux listes
+
+👉 Combine deux listes en une seule.
+
+Exemple :
+
+[1, 2] et [3, 4] → [1, 2, 3, 4]
+🔹 Exercice 7 — Vérifier palindrome
+
+👉 Vérifie si une string est un palindrome.
+
+Exemple :
+
+"radar" → True
+"python" → False
+🔹 Exercice 8 — Trouver l’index d’un élément
+
+👉 Retourne l’index d’un élément dans une liste (sans index()).
+
+🔹 Exercice 9 — Aplatir une liste simple
+
+👉 Transforme :
+
+[1, [2, 3], 4]
+
+en :
+
+[1, 2, 3, 4]
+🔹 Exercice 10 — Trouver les caractères uniques
+
+👉 Retourne les caractères uniques d’une string.
+
+Exemple :
+
+"hello" → "helo" (ou ordre similaire)
+//Answer
 Exercice 1:
 
     def inverse(str):
@@ -59,7 +131,6 @@ Exercice 7:
 Exercice 8:
     
     lists = [1,2,4,5,7,8]
-    count = 0
     def index(element, data):
         for i in range(len(data)):
             if data[i] == element:

@@ -1,0 +1,190 @@
+Exercice 1:
+import numpy as np
+
+A = np.arange(1 , 10).reshape(3,3)
+print(A)
+print(A.shape)
+print(A.ndim)
+print(A.size)
+
+Exercice 2:
+import numpy as np
+
+A = np.array([
+    [10,20,30],
+    [40,50,60],
+    [70,80,90]
+])
+
+print(A[0 , 0])
+print(A[1 , 1])
+print(A[-1 , -1])
+
+Exercice 3:
+import numpy as np
+A = np.array([
+    [10,20,30],
+    [40,50,60],
+    [70,80,90]
+])
+print(A[0])
+print(A[:,1])
+print(A[0:2 ,:]) 
+print(A[0:2 , 1:3])
+print(A[:, -1])
+
+Exercice 4:
+import numpy as np
+
+A = np.array([
+    [1,2,3],
+    [4,5,6],
+    [7,8,9]
+])
+
+A[1,1] = 99
+A[0] = [0,0,0]
+A[:,-1] = [-1]
+print(A)
+
+Exercice 5:
+import numpy as np
+
+matriceZeros = np.zeros((4,4))
+matriceOnes = np.ones((3,2))
+matriceIdentity = np.eye(5)
+matriceAleatoire = np.random.randint(1 , 21 , size =(3,3))
+print(matriceZeros)
+print(matriceOnes)
+print(matriceIdentity)
+print(matriceAleatoire)
+
+Exercice 6:
+import numpy as np
+
+A = np.array([
+    [1,2],
+    [3,4]
+])
+
+B = np.array([
+    [5,6],
+    [7,8]
+])
+
+print(A + B)
+print(A - B)
+print(A * B)
+print(A * 2)
+
+Exercice 7:
+import numpy as np
+
+A = np.array([
+    [1,2],
+    [3,4]
+])
+
+B = np.array([
+    [5,6],
+    [7,8]
+])
+
+result1 = A @ B
+result2 = B @ A
+
+print(result1 , result2) #Tu veux dire comparer comment? moi je trouve que ils ne sont pas identique
+
+Exercice 8:
+import numpy as np
+
+A = np.array([
+    [1,2,3],
+    [4,5,6]
+])
+print(A)
+print(A.T)
+Exercice 9:
+import numpy as np
+
+A = np.random.randint(1 , 51 , size=(4,4))
+print(A.sum())
+print(A.sum(axis = 1))
+print(A.sum(axis = 0))
+print(A.max())
+print(A.min())
+print(A.mean())
+
+Exercice 10:
+import numpy as np
+A = np.array([
+    [10,25,30],
+    [5,60,15],
+    [80,45,2]
+])
+
+print(A [A > 20])
+print(np.where(A > 20))
+Exercice 11:
+import numpy as np
+A = np.array([
+    [1,2],
+    [3,4]
+])
+
+matriceInverse = np.linalg.inv(A)
+print(matriceInverse)
+det = np.linalg.det(A)
+print(det)
+Exercice 12:
+import numpy as np
+""" 
+Resolution de cette equantion
+x + y = 6
+2x + 3y = 14
+ """
+A = np.array([6 , 14])
+B = [[1,1] , [2 , 3]]
+
+result = np.linalg.solve(B , A)
+print(result)
+
+Exercice 13:
+import numpy as np
+
+A = np.random.randint(1 , 101 , size=(5,5))
+
+print(A[A % 2 == 0])
+print(A[A % 2 != 0]) 
+A[A > 50] = 0
+moyenne = A.mean()
+print(moyenne)
+Exercice 14:
+import numpy as np
+
+A = np.array([
+    [1,2,3],
+    [4,5,6],
+    [7,8,9]
+])
+
+print(np.diag(A))
+print(np.diag(A).sum())
+
+Exercice 15:
+import numpy as np
+
+A = np.random.randint( 1 , 10 , size=(3,3))
+B = np.random.randint( 1 , 20 , size=(3,3))
+
+produitMatriciel = A.dot(B)
+print(produitMatriciel.T) 
+print(np.linalg.inv(produitMatriciel))
+print(np.linalg.det(produitMatriciel))
+#Franchement je ne comprend pas ce que le sujet me dit, Pouvez vous faire cette exercice pour moi (EXERCICE 15)
+Bonus:
+import numpy as np
+
+A = np.eye(4)
+A[A == 0] = 5
+print(A)
